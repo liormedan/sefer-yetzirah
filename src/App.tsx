@@ -1,8 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import {
-  BookOpen,
-  Sun,
-  Moon,
   Menu,
   X,
   Sparkles,
@@ -11,9 +8,6 @@ import {
   Layers,
   Award,
   Loader2,
-  Search,
-  Maximize2,
-  Minimize2,
   ListTree,
   Compass,
   Grid3X3,
@@ -25,6 +19,7 @@ import { MishnaView } from './components/MishnaView';
 import { GlossaryModal } from './components/GlossaryModal';
 import { ChapterReviewLab } from './components/ChapterReviewLab';
 import { SearchModal } from './components/SearchModal';
+import { ProfileMenu, FontScale } from './components/ProfileMenu';
 import { Button } from './components/ui/button';
 import { Card } from './components/ui/card';
 import {
@@ -46,8 +41,6 @@ const OlamShanaNefeshLab = lazy(() =>
 
 const STORAGE_THEME_KEY = 'sy-theme';
 const STORAGE_FONT_SCALE_KEY = 'sy-font-scale';
-
-type FontScale = 'normal' | 'large' | 'xlarge';
 type ActiveView =
   | { kind: 'chapter'; chapterId: string; mishnaId: string | null }
   | { kind: 'review'; chapterId: string }
@@ -94,7 +87,6 @@ export function App() {
   const [isFocusMode, setIsFocusMode] = useState(false);
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedTermId, setSelectedTermId] = useState<string | null>(null);
@@ -180,12 +172,6 @@ export function App() {
     document.documentElement.setAttribute('data-font-scale', fontScale);
     localStorage.setItem(STORAGE_FONT_SCALE_KEY, fontScale);
   }, [fontScale]);
-
-  const cycleFontScale = (dir: 1 | -1) => {
-    const order: FontScale[] = ['normal', 'large', 'xlarge'];
-    const idx = order.indexOf(fontScale);
-    setFontScale(order[Math.min(order.length - 1, Math.max(0, idx + dir))]);
-  };
 
   // Sync URL hash & dynamic document.title
   useEffect(() => {
@@ -318,126 +304,19 @@ export function App() {
         </div>
 
         <div className="navbar-left">
-          <Button
-            type="button"
-            variant="outline"
-            size="default"
-            onClick={() => setSearchOpen(true)}
-            title="חיפוש מהיר (Ctrl+K)"
-          >
-            <Search size={15} />
-            <span className="hidden sm:inline">חיפוש</span>
-            <kbd className="hidden md:inline-block text-[10px] px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">
-              Ctrl+K
-            </kbd>
-          </Button>
-
-          <Button
-            type="button"
-            variant="gold"
-            size="default"
-            onClick={() => {
+          <ProfileMenu
+            fontScale={fontScale}
+            onChangeFontScale={setFontScale}
+            theme={theme}
+            onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            isFocusMode={isFocusMode}
+            onToggleFocusMode={() => setIsFocusMode((v) => !v)}
+            onOpenSearch={() => setSearchOpen(true)}
+            onOpenGlossary={() => {
               setSelectedTermId(null);
               setGlossaryOpen(true);
             }}
-          >
-            <BookOpen size={16} />
-            <span className="hidden sm:inline">מילון</span>
-          </Button>
-
-          {/* Unified Display Settings Popover (Aa) */}
-          <div className="relative">
-            <Button
-              type="button"
-              variant={displayMenuOpen ? 'default' : 'outline'}
-              size="default"
-              onClick={() => setDisplayMenuOpen((v) => !v)}
-              aria-expanded={displayMenuOpen}
-              aria-haspopup="menu"
-              title="הגדרות תצוגה וקריאה"
-              className="gap-1.5"
-            >
-              <span className="font-extrabold text-xs">Aa</span>
-              <span className="hidden sm:inline">תצוגה</span>
-            </Button>
-
-            {displayMenuOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-40"
-                  onClick={() => setDisplayMenuOpen(false)}
-                />
-                <div
-                  role="menu"
-                  aria-label="הגדרות תצוגה"
-                  className="absolute left-0 mt-2 w-60 rounded-xl border border-[var(--border-gold)] bg-[var(--card)] text-[var(--card-foreground)] shadow-2xl p-3 z-50 flex flex-col gap-3"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[var(--muted-foreground)]">
-                      גודל גופן
-                    </span>
-                    <div
-                      className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--secondary)]/60 p-0.5"
-                      role="group"
-                      aria-label="גודל גופן לקריאה"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => cycleFontScale(-1)}
-                        disabled={fontScale === 'normal'}
-                        className="px-2.5 py-1 text-xs font-bold text-[var(--foreground)] disabled:opacity-35 hover:text-[var(--accent-gold)] bg-transparent border-0 cursor-pointer"
-                      >
-                        א-
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => cycleFontScale(1)}
-                        disabled={fontScale === 'xlarge'}
-                        className="px-2.5 py-1 text-sm font-extrabold text-[var(--foreground)] disabled:opacity-35 hover:text-[var(--accent-gold)] bg-transparent border-0 cursor-pointer"
-                      >
-                        א+
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
-                    <span className="text-xs font-bold text-[var(--muted-foreground)]">
-                      ערכת צבעים
-                    </span>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-                      className="h-8 gap-1.5 text-xs"
-                    >
-                      {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-                      <span>{theme === 'dark' ? 'מצב יום' : 'מצב לילה'}</span>
-                    </Button>
-                  </div>
-
-                  <div className="hidden lg:flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
-                    <span className="text-xs font-bold text-[var(--muted-foreground)]">
-                      מצב מיקוד
-                    </span>
-                    <Button
-                      type="button"
-                      variant={isFocusMode ? 'gold' : 'outline'}
-                      size="sm"
-                      onClick={() => {
-                        setIsFocusMode((v) => !v);
-                        setDisplayMenuOpen(false);
-                      }}
-                      className="h-8 gap-1.5 text-xs"
-                    >
-                      {isFocusMode ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-                      <span>{isFocusMode ? 'הצג תפריט' : 'הסתר תפריט'}</span>
-                    </Button>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
+          />
         </div>
       </header>
 
