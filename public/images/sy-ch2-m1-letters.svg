@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg6" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#173058"/>
+      <stop offset="60%" stop-color="#0a1428"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </radialGradient>
+    <filter id="glow6" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg6)"/>
+  <!-- Outer ring: 12 Peshutot -->
+  <circle cx="400" cy="225" r="182" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"/>
+  <g fill="#38bdf8" stroke="#bae6fd" stroke-width="1.4" filter="url(#glow6)">
+    <circle cx="400" cy="43" r="8"/><circle cx="491" cy="67" r="8"/><circle cx="558" cy="134" r="8"/>
+    <circle cx="582" cy="225" r="8"/><circle cx="558" cy="316" r="8"/><circle cx="491" cy="383" r="8"/>
+    <circle cx="400" cy="407" r="8"/><circle cx="309" cy="383" r="8"/><circle cx="242" cy="316" r="8"/>
+    <circle cx="218" cy="225" r="8"/><circle cx="242" cy="134" r="8"/><circle cx="309" cy="67" r="8"/>
+  </g>
+  <!-- Middle ring: 7 Kefulot -->
+  <circle cx="400" cy="225" r="120" fill="none" stroke="#2dd4bf" stroke-width="2" opacity="0.85"/>
+  <polygon points="400,105 494,150 517,252 452,333 348,333 283,252 306,150" fill="none" stroke="#2dd4bf" stroke-width="1" opacity="0.45"/>
+  <g fill="#2dd4bf" stroke="#99f6e4" stroke-width="1.6" filter="url(#glow6)">
+    <circle cx="400" cy="105" r="10"/><circle cx="494" cy="150" r="10"/><circle cx="517" cy="252" r="10"/>
+    <circle cx="452" cy="333" r="10"/><circle cx="348" cy="333" r="10"/><circle cx="283" cy="252" r="10"/>
+    <circle cx="306" cy="150" r="10"/>
+  </g>
+  <!-- Inner ring: 3 Imot -->
+  <circle cx="400" cy="225" r="60" fill="none" stroke="#fae09b" stroke-width="2.2" filter="url(#glow6)"/>
+  <polygon points="400,165 452,255 348,255" fill="#fae09b" fill-opacity="0.14" stroke="#fae09b" stroke-width="2" filter="url(#glow6)"/>
+  <g fill="#fae09b" stroke="#ffffff" stroke-width="1.8" filter="url(#glow6)">
+    <circle cx="400" cy="165" r="11"/><circle cx="452" cy="255" r="11"/><circle cx="348" cy="255" r="11"/>
+  </g>
+  <circle cx="400" cy="225" r="10" fill="#ffffff" filter="url(#glow6)"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg5" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#163059"/>
+      <stop offset="60%" stop-color="#0a1428"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </radialGradient>
+    <linearGradient id="gold5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#fae09b"/>
+      <stop offset="100%" stop-color="#d49b35"/>
+    </linearGradient>
+    <filter id="glow5" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg5)"/>
+  <!-- Outer compass halo -->
+  <circle cx="400" cy="225" r="185" fill="none" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="5 7" opacity="0.4"/>
+  <!-- 3D Octahedron facets -->
+  <g fill="#16335c" fill-opacity="0.28" stroke="#2dd4bf" stroke-width="1.5">
+    <polygon points="400,48 615,225 400,402 185,225"/>
+    <polygon points="400,48 530,145 400,402 270,305" fill="#fae09b" fill-opacity="0.08" stroke="#fae09b"/>
+    <polygon points="185,225 530,145 615,225 270,305" fill="#2dd4bf" fill-opacity="0.1"/>
+  </g>
+  <!-- 3 Orthogonal spatial axes -->
+  <g stroke-width="2.4" filter="url(#glow5)">
+    <line x1="400" y1="48" x2="400" y2="402" stroke="url(#gold5)"/>
+    <line x1="185" y1="225" x2="615" y2="225" stroke="#2dd4bf"/>
+    <line x1="270" y1="305" x2="530" y2="145" stroke="#99f6e4" stroke-dasharray="6 4"/>
+  </g>
+  <!-- 6 Sealed vertices -->
+  <g fill="#fae09b" stroke="#ffffff" stroke-width="1.8" filter="url(#glow5)">
+    <circle cx="400" cy="48" r="11"/>
+    <circle cx="400" cy="402" r="11"/>
+    <circle cx="615" cy="225" r="11"/>
+    <circle cx="185" cy="225" r="11"/>
+    <circle cx="530" cy="145" r="10"/>
+    <circle cx="270" cy="305" r="10"/>
+  </g>
+  <!-- Central radiant crystal -->
+  <polygon points="400,192 433,225 400,258 367,225" fill="#132b4f" stroke="url(#gold5)" stroke-width="2.4" filter="url(#glow5)"/>
+  <circle cx="400" cy="225" r="10" fill="#ffffff" filter="url(#glow5)"/>
+</svg>

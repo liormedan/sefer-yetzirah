@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#152e54" />
+      <stop offset="60%" stop-color="#09152b" />
+      <stop offset="100%" stop-color="#040812" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="50%" stop-color="#eab854" />
+      <stop offset="100%" stop-color="#b47b24" />
+    </linearGradient>
+    <linearGradient id="turq" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99f6e4" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+
+  <!-- Three Harmonic Concentric Rings: 3, 7, 12 = 22 -->
+  <g transform="translate(400, 225)">
+    <!-- Outer Ring (12) -->
+    <circle r="176" fill="none" stroke="url(#turq)" stroke-width="2" stroke-opacity="0.75" />
+    <g fill="#2dd4bf" filter="url(#glow)">
+      <circle cx="0" cy="-176" r="7" transform="rotate(0)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(30)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(60)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(90)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(120)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(150)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(180)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(210)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(240)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(270)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(300)" />
+      <circle cx="0" cy="-176" r="7" transform="rotate(330)" />
+    </g>
+
+    <!-- Middle Ring (7) -->
+    <circle r="116" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.85" />
+    <g fill="url(#gold)" filter="url(#glow)">
+      <circle cx="0" cy="-116" r="8" transform="rotate(0)" />
+      <circle cx="0" cy="-116" r="8" transform="rotate(51.4)" />
+      <circle cx="0" cy="-116" r="8" transform="rotate(102.8)" />
+      <circle cx="0" cy="-116" r="8" transform="rotate(154.3)" />
+      <circle cx="0" cy="-116" r="8" transform="rotate(205.7)" />
+      <circle cx="0" cy="-116" r="8" transform="rotate(257.1)" />
+      <circle cx="0" cy="-116" r="8" transform="rotate(308.6)" />
+    </g>
+
+    <!-- Inner Ring (3) + Sacred Triangle -->
+    <circle r="58" fill="#0d9488" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.8" />
+    <polygon points="0,-58 50,29 -50,29" fill="none" stroke="url(#gold)" stroke-width="2" filter="url(#glow)" />
+    <g fill="#ffffff" filter="url(#glow)">
+      <circle cx="0" cy="-58" r="7" />
+      <circle cx="50" cy="29" r="7" />
+      <circle cx="-50" cy="29" r="7" />
+    </g>
+
+    <!-- Unified Core -->
+    <circle r="14" fill="url(#gold)" filter="url(#glow)" />
+  </g>
+</svg>

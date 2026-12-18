@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg34" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#13294b"/>
+      <stop offset="65%" stop-color="#09152a"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </radialGradient>
+    <radialGradient id="headGlow34" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#7c2d12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chestGlow34" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bellyGlow34" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow34" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg34)"/>
+
+  <!-- 6 Sacred Seal Rings flanking the human microcosm -->
+  <g stroke="#f5c451" fill="none" opacity="0.72">
+    <circle cx="170" cy="115" r="28" stroke-width="1.8"/>
+    <circle cx="170" cy="115" r="16" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="130" cy="225" r="28" stroke-width="1.8"/>
+    <circle cx="130" cy="225" r="16" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="170" cy="335" r="28" stroke-width="1.8"/>
+    <circle cx="170" cy="335" r="16" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <circle cx="630" cy="115" r="28" stroke-width="1.8"/>
+    <circle cx="630" cy="115" r="16" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="670" cy="225" r="28" stroke-width="1.8"/>
+    <circle cx="670" cy="225" r="16" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="630" cy="335" r="28" stroke-width="1.8"/>
+    <circle cx="630" cy="335" r="16" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- Delicate connecting geometry lines -->
+  <g stroke="#2dd4bf" stroke-opacity="0.25" stroke-width="1.2">
+    <line x1="198" y1="115" x2="340" y2="225"/>
+    <line x1="158" y1="225" x2="320" y2="225"/>
+    <line x1="198" y1="335" x2="340" y2="225"/>
+    <line x1="602" y1="115" x2="460" y2="225"/>
+    <line x1="642" y1="225" x2="480" y2="225"/>
+    <line x1="602" y1="335" x2="460" y2="225"/>
+  </g>
+
+  <!-- Abstract Luminous Microcosm Vessel -->
+  <path d="M400,52 C442,52 452,92 436,128 C482,150 502,202 478,266 C460,318 446,368 400,398 C354,368 340,318 322,266 C298,202 318,150 364,128 C348,92 358,52 400,52 Z"
+        fill="#0b1f3b" fill-opacity="0.72" stroke="#5eead4" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Central vertical breath axis -->
+  <line x1="400" y1="88" x2="400" y2="352" stroke="#fae09b" stroke-width="1.8" stroke-dasharray="4 5" opacity="0.7"/>
+
+  <!-- Head Center (Fire / Gold) -->
+  <circle cx="400" cy="96" r="56" fill="url(#headGlow34)"/>
+  <polygon points="400,66 426,112 374,112" fill="#f59e0b" fill-opacity="0.75" stroke="#fef3c7" stroke-width="2" filter="url(#glow34)"/>
+
+  <!-- Chest / Torso Center (Air / Turquoise Breath Mandala) -->
+  <circle cx="400" cy="222" r="76" fill="url(#chestGlow34)"/>
+  <g transform="translate(400 222)" filter="url(#glow34)">
+    <ellipse rx="52" ry="34" fill="#0d3b46" fill-opacity="0.8" stroke="#2dd4bf" stroke-width="2.5"/>
+    <ellipse rx="28" ry="18" fill="none" stroke="#fae09b" stroke-width="1.5"/>
+    <circle r="7" fill="#ffffff"/>
+  </g>
+
+  <!-- Belly Center (Water / Sapphire Bowl) -->
+  <circle cx="400" cy="336" r="60" fill="url(#bellyGlow34)"/>
+  <circle cx="400" cy="336" r="28" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="2.2" filter="url(#glow34)"/>
+  <path d="M378,336 Q400,352 422,336" fill="none" stroke="#e0f2fe" stroke-width="1.8"/>
+</svg>

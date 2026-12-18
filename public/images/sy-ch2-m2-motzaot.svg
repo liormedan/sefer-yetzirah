@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg7" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#152d52"/>
+      <stop offset="65%" stop-color="#091326"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </radialGradient>
+    <linearGradient id="wave7" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fae09b"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="glow7" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg7)"/>
+  <!-- Flowing acoustic breath ribbons -->
+  <g fill="none" stroke="url(#wave7)" filter="url(#glow7)">
+    <path d="M 760 225 Q 690 140 620 225 T 480 225 T 340 225 T 200 225 T 40 225" stroke-width="3.2"/>
+    <path d="M 760 225 Q 690 310 620 225 T 480 225 T 340 225 T 200 225 T 40 225" stroke-width="1.8" opacity="0.6"/>
+  </g>
+  <!-- 5 Harmonic Portals (Throat to Lips) -->
+  <g fill="none" filter="url(#glow7)">
+    <!-- Portal 1 (Gold) -->
+    <ellipse cx="670" cy="225" rx="22" ry="120" stroke="#fae09b" stroke-width="2.4"/>
+    <circle cx="670" cy="225" r="12" fill="#fae09b"/>
+    <!-- Portal 2 (Warm Gold) -->
+    <ellipse cx="535" cy="225" rx="24" ry="138" stroke="#f5d27a" stroke-width="2.2"/>
+    <circle cx="535" cy="225" r="12" fill="#f5d27a"/>
+    <!-- Portal 3 (Turquoise) -->
+    <ellipse cx="400" cy="225" rx="26" ry="152" stroke="#2dd4bf" stroke-width="2.4"/>
+    <circle cx="400" cy="225" r="14" fill="#2dd4bf"/>
+    <!-- Portal 4 (Sky Blue) -->
+    <ellipse cx="265" cy="225" rx="24" ry="138" stroke="#38bdf8" stroke-width="2.2"/>
+    <circle cx="265" cy="225" r="12" fill="#38bdf8"/>
+    <!-- Portal 5 (Violet) -->
+    <ellipse cx="130" cy="225" rx="22" ry="120" stroke="#a78bfa" stroke-width="2.4"/>
+    <circle cx="130" cy="225" r="12" fill="#a78bfa"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg8" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#163058"/>
+      <stop offset="60%" stop-color="#091326"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </radialGradient>
+    <filter id="glow8" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg8)"/>
+  <!-- Outer wheel halo -->
+  <circle cx="400" cy="225" r="186" fill="none" stroke="#fae09b" stroke-width="2" filter="url(#glow8)"/>
+  <circle cx="400" cy="225" r="198" fill="none" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+  <!-- Sacred 22-vertex chord rosette (representative geometric web) -->
+  <g stroke="#2dd4bf" stroke-width="0.9" opacity="0.34">
+    <polygon points="400,39 586,225 400,411 214,225" fill="none"/>
+    <polygon points="452,46 579,277 348,404 221,173" fill="none"/>
+    <polygon points="501,69 556,326 299,381 244,124" fill="none"/>
+    <polygon points="541,104 521,366 259,346 279,84" fill="none"/>
+    <polygon points="570,151 474,395 230,299 326,55" fill="none"/>
+    <polygon points="584,202 423,409 216,248 377,41" fill="none"/>
+  </g>
+  <!-- Highlighted golden chord fan from apex -->
+  <g stroke="#fae09b" stroke-width="1" opacity="0.48">
+    <line x1="400" y1="39" x2="501" y2="69"/><line x1="400" y1="39" x2="570" y2="151"/>
+    <line x1="400" y1="39" x2="586" y2="225"/><line x1="400" y1="39" x2="556" y2="326"/>
+    <line x1="400" y1="39" x2="474" y2="395"/><line x1="400" y1="39" x2="400" y2="411"/>
+    <line x1="400" y1="39" x2="326" y2="395"/><line x1="400" y1="39" x2="244" y2="326"/>
+    <line x1="400" y1="39" x2="214" y2="225"/><line x1="400" y1="39" x2="230" y2="151"/>
+    <line x1="400" y1="39" x2="299" y2="69"/>
+  </g>
+  <!-- 22 Perimeter Nodes -->
+  <g fill="#fae09b" filter="url(#glow8)">
+    <circle cx="400" cy="39" r="5.5"/><circle cx="452" cy="46" r="4.5"/><circle cx="501" cy="69" r="4.5"/>
+    <circle cx="541" cy="104" r="4.5"/><circle cx="570" cy="151" r="4.5"/><circle cx="584" cy="202" r="4.5"/>
+    <circle cx="584" cy="248" r="4.5"/><circle cx="570" cy="299" r="4.5"/><circle cx="541" cy="346" r="4.5"/>
+    <circle cx="501" cy="381" r="4.5"/><circle cx="452" cy="404" r="4.5"/><circle cx="400" cy="411" r="5.5"/>
+    <circle cx="348" cy="404" r="4.5"/><circle cx="299" cy="381" r="4.5"/><circle cx="259" cy="346" r="4.5"/>
+    <circle cx="230" cy="299" r="4.5"/><circle cx="216" cy="248" r="4.5"/><circle cx="216" cy="202" r="4.5"/>
+    <circle cx="230" cy="151" r="4.5"/><circle cx="259" cy="104" r="4.5"/><circle cx="299" cy="69" r="4.5"/>
+    <circle cx="348" cy="46" r="4.5"/>
+  </g>
+  <!-- Center Unity Mandala -->
+  <circle cx="400" cy="225" r="44" fill="#0b1a33" stroke="#fae09b" stroke-width="2.2" filter="url(#glow8)"/>
+  <circle cx="400" cy="225" r="24" fill="none" stroke="#2dd4bf" stroke-width="1.6"/>
+  <circle cx="400" cy="225" r="9" fill="#ffffff" filter="url(#glow8)"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#173158" />
+      <stop offset="60%" stop-color="#09152b" />
+      <stop offset="100%" stop-color="#040812" />
+    </radialGradient>
+    <radialGradient id="unity" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#f6c76b" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="50%" stop-color="#eab854" />
+      <stop offset="100%" stop-color="#b47b24" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+
+  <!-- Outer Sacred Frame -->
+  <circle cx="400" cy="232" r="196" fill="none" stroke="url(#gold)" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="5 7" />
+
+  <!-- Three Interlocking Witness Circles (Olam, Shana, Nefesh) -->
+  <circle cx="400" cy="164" r="112" fill="#38bdf8" fill-opacity="0.09" stroke="#38bdf8" stroke-width="2.4" filter="url(#glow)" />
+  <circle cx="332" cy="282" r="112" fill="#2dd4bf" fill-opacity="0.09" stroke="#2dd4bf" stroke-width="2.4" filter="url(#glow)" />
+  <circle cx="468" cy="282" r="112" fill="#f6c76b" fill-opacity="0.09" stroke="url(#gold)" stroke-width="2.4" filter="url(#glow)" />
+
+  <!-- Sacred Triangle connecting their 3 centers -->
+  <polygon points="400,164 468,282 332,282" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-opacity="0.7" />
+  <circle cx="400" cy="164" r="7" fill="#38bdf8" filter="url(#glow)" />
+  <circle cx="332" cy="282" r="7" fill="#2dd4bf" filter="url(#glow)" />
+  <circle cx="468" cy="282" r="7" fill="#f6c76b" filter="url(#glow)" />
+
+  <!-- Radiant Center of Unity -->
+  <circle cx="400" cy="242" r="56" fill="url(#unity)" />
+  <circle cx="400" cy="242" r="16" fill="#09152b" stroke="url(#gold)" stroke-width="2.4" filter="url(#glow)" />
+  <circle cx="400" cy="242" r="6" fill="#ffffff" />
+</svg>

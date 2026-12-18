@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#163058" />
+      <stop offset="60%" stop-color="#09152b" />
+      <stop offset="100%" stop-color="#040812" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7d6" />
+      <stop offset="50%" stop-color="#ebb956" />
+      <stop offset="100%" stop-color="#b47b24" />
+    </linearGradient>
+    <linearGradient id="turq" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#99f6e4" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+
+  <!-- Infinite expanding arms (Zro'ot Olam) -->
+  <g stroke="url(#gold)" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="7 6">
+    <line x1="400" y1="225" x2="60" y2="45" />
+    <line x1="400" y1="225" x2="740" y2="45" />
+    <line x1="400" y1="225" x2="740" y2="405" />
+    <line x1="400" y1="225" x2="60" y2="405" />
+    <line x1="400" y1="225" x2="400" y2="18" />
+    <line x1="400" y1="225" x2="400" y2="432" />
+    <line x1="400" y1="225" x2="40" y2="225" />
+    <line x1="400" y1="225" x2="760" y2="225" />
+  </g>
+
+  <!-- Outer Sacred Hexagonal Halo -->
+  <polygon points="400,52 550,138 550,312 400,398 250,312 250,138" fill="#0d9488" fill-opacity="0.06" stroke="url(#turq)" stroke-width="1.4" stroke-opacity="0.5" />
+
+  <!-- Inner Expanded Cube (Isometric 12 Edges) -->
+  <g stroke="url(#gold)" stroke-width="2.6" filter="url(#glow)">
+    <!-- Back face -->
+    <line x1="350" y1="110" x2="510" y2="110" />
+    <line x1="510" y1="110" x2="510" y2="270" />
+    <line x1="510" y1="270" x2="350" y2="270" />
+    <line x1="350" y1="270" x2="350" y2="110" />
+    <!-- Front face -->
+    <line x1="290" y1="180" x2="450" y2="180" />
+    <line x1="450" y1="180" x2="450" y2="340" />
+    <line x1="450" y1="340" x2="290" y2="340" />
+    <line x1="290" y1="340" x2="290" y2="180" />
+    <!-- 4 Diagonal connectors -->
+    <line x1="290" y1="180" x2="350" y2="110" />
+    <line x1="450" y1="180" x2="510" y2="110" />
+    <line x1="450" y1="340" x2="510" y2="270" />
+    <line x1="290" y1="340" x2="350" y2="270" />
+  </g>
+
+  <!-- 8 Luminous Vertices -->
+  <g fill="#fffbeb" filter="url(#glow)">
+    <circle cx="350" cy="110" r="5" /><circle cx="510" cy="110" r="5" />
+    <circle cx="510" cy="270" r="5" /><circle cx="350" cy="270" r="5" />
+    <circle cx="290" cy="180" r="5" /><circle cx="450" cy="180" r="5" />
+    <circle cx="450" cy="340" r="5" /><circle cx="290" cy="340" r="5" />
+  </g>
+
+  <!-- Center Anchor -->
+  <circle cx="400" cy="225" r="22" fill="#09152b" stroke="url(#turq)" stroke-width="2" />
+  <circle cx="400" cy="225" r="9" fill="url(#gold)" filter="url(#glow)" />
+</svg>

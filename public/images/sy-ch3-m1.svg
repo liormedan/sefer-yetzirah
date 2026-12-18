@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg31" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#142b4e"/>
+      <stop offset="60%" stop-color="#09152b"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </radialGradient>
+    <linearGradient id="gold31" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6d6"/>
+      <stop offset="45%" stop-color="#f5c451"/>
+      <stop offset="100%" stop-color="#b47318"/>
+    </linearGradient>
+    <linearGradient id="turq31" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <radialGradient id="fire31" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#9a3412" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="water31" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow31" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg31)"/>
+
+  <!-- Fine sacred geometry mandala background -->
+  <g stroke="#2dd4bf" stroke-opacity="0.14" fill="none">
+    <circle cx="400" cy="225" r="190" stroke-width="1"/>
+    <circle cx="400" cy="225" r="145" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="400" cy="225" r="95" stroke-width="1"/>
+    <polygon points="400,45 556,315 244,315" stroke-width="1" stroke="#f5c451" stroke-opacity="0.16"/>
+    <polygon points="400,405 556,135 244,135" stroke-width="1" stroke="#38bdf8" stroke-opacity="0.16"/>
+  </g>
+
+  <!-- 6 orbiting golden seal rings -->
+  <g fill="none" stroke="url(#gold31)" stroke-width="1.6" opacity="0.72">
+    <circle cx="400" cy="64" r="16"/>
+    <circle cx="566" cy="144" r="16"/>
+    <circle cx="566" cy="306" r="16"/>
+    <circle cx="400" cy="386" r="16"/>
+    <circle cx="234" cy="306" r="16"/>
+    <circle cx="234" cy="144" r="16"/>
+  </g>
+
+  <!-- Central mediating turquoise pillar -->
+  <line x1="400" y1="95" x2="400" y2="355" stroke="url(#turq31)" stroke-width="6" stroke-linecap="round" filter="url(#glow31)"/>
+  <polygon points="348,370 452,370 426,348 374,348" fill="#102a47" stroke="url(#gold31)" stroke-width="1.8"/>
+
+  <!-- Horizontal golden balance beam -->
+  <line x1="175" y1="180" x2="625" y2="180" stroke="url(#gold31)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="175" cy="180" r="6" fill="#fae09b"/>
+  <circle cx="625" cy="180" r="6" fill="#fae09b"/>
+
+  <!-- Left pan: Fire crystal (Shin) -->
+  <g>
+    <line x1="175" y1="180" x2="142" y2="262" stroke="#f5c451" stroke-width="1.5" opacity="0.75"/>
+    <line x1="175" y1="180" x2="208" y2="262" stroke="#f5c451" stroke-width="1.5" opacity="0.75"/>
+    <circle cx="175" cy="236" r="56" fill="url(#fire31)" opacity="0.75"/>
+    <polygon points="175,192 204,244 175,260 146,244" fill="url(#gold31)" filter="url(#glow31)"/>
+    <path d="M124,262 Q175,296 226,262 Z" fill="#3a190c" stroke="url(#gold31)" stroke-width="2"/>
+  </g>
+
+  <!-- Right pan: Water sphere (Mem) -->
+  <g>
+    <line x1="625" y1="180" x2="592" y2="262" stroke="#7dd3fc" stroke-width="1.5" opacity="0.75"/>
+    <line x1="625" y1="180" x2="658" y2="262" stroke="#7dd3fc" stroke-width="1.5" opacity="0.75"/>
+    <circle cx="625" cy="236" r="56" fill="url(#water31)" opacity="0.8"/>
+    <circle cx="625" cy="234" r="26" fill="#0ea5e9" fill-opacity="0.75" stroke="#bae6fd" stroke-width="2" filter="url(#glow31)"/>
+    <path d="M574,262 Q625,296 676,262 Z" fill="#0a2b44" stroke="#7dd3fc" stroke-width="2"/>
+  </g>
+
+  <!-- Center diamond prism: Air / Lashon Chok (Alef) -->
+  <g filter="url(#glow31)">
+    <polygon points="400,132 444,180 400,228 356,180" fill="#0c3442" stroke="url(#turq31)" stroke-width="3"/>
+    <polygon points="400,148 428,180 400,212 372,180" fill="#2dd4bf" fill-opacity="0.35" stroke="#fae09b" stroke-width="1.5"/>
+    <circle cx="400" cy="180" r="9" fill="#ffffff"/>
+  </g>
+
+  <!-- Subtle starlight dots -->
+  <g fill="#fae09b" opacity="0.65">
+    <circle cx="98" cy="84" r="2"/>
+    <circle cx="702" cy="96" r="2.2"/>
+    <circle cx="688" cy="368" r="1.8"/>
+    <circle cx="116" cy="356" r="2"/>
+    <circle cx="310" cy="72" r="1.5"/>
+    <circle cx="490" cy="72" r="1.5"/>
+  </g>
+</svg>

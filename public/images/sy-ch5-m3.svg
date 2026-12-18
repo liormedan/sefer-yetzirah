@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#17315a" />
+      <stop offset="60%" stop-color="#09162d" />
+      <stop offset="100%" stop-color="#040914" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="50%" stop-color="#eab854" />
+      <stop offset="100%" stop-color="#b47b24" />
+    </linearGradient>
+    <linearGradient id="turq" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#99f6e4" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+
+  <!-- Celestial Astrolabe Rings -->
+  <g transform="translate(400, 225)">
+    <circle r="192" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.7" />
+    <circle r="168" fill="none" stroke="url(#turq)" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity="0.6" />
+    <circle r="126" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-opacity="0.8" />
+    <circle r="74" fill="#0d9488" fill-opacity="0.08" stroke="url(#turq)" stroke-width="1.5" />
+
+    <!-- 4 Seasonal Axes -->
+    <line x1="0" y1="-192" x2="0" y2="192" stroke="url(#gold)" stroke-width="1.2" stroke-opacity="0.45" />
+    <line x1="-192" y1="0" x2="192" y2="0" stroke="url(#gold)" stroke-width="1.2" stroke-opacity="0.45" />
+
+    <!-- 12 Radial Spokes & Monthly/Zodiacal Orbs -->
+    <g stroke="url(#turq)" stroke-width="1.1" stroke-opacity="0.45">
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(0)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(30)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(60)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(90)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(120)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(150)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(180)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(210)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(240)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(270)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(300)" />
+      <line x1="0" y1="-74" x2="0" y2="-192" transform="rotate(330)" />
+    </g>
+
+    <!-- 12 Outer Golden Stars -->
+    <g fill="url(#gold)" filter="url(#glow)">
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(15)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(45)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(75)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(105)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(135)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(165)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(195)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(225)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(255)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(285)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(315)" />
+      <circle cx="0" cy="-168" r="6.5" transform="rotate(345)" />
+    </g>
+
+    <!-- 12 Inner Turquoise Nodes -->
+    <g fill="#2dd4bf">
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(15)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(45)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(75)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(105)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(135)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(165)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(195)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(225)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(255)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(285)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(315)" />
+      <circle cx="0" cy="-126" r="4.5" transform="rotate(345)" />
+    </g>
+
+    <!-- Solar/Lunar Center -->
+    <circle r="30" fill="#09162d" stroke="url(#gold)" stroke-width="2.4" filter="url(#glow)" />
+    <path d="M-8,-14 A15,15 0 1,1 -8,14 A11,11 0 1,0 -8,-14 Z" fill="url(#gold)" />
+  </g>
+</svg>

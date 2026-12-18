@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg9" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1a2c4e"/>
+      <stop offset="60%" stop-color="#0b1428"/>
+      <stop offset="100%" stop-color="#050914"/>
+    </radialGradient>
+    <linearGradient id="pillar9" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="glow9" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg9)"/>
+  <!-- Four translucent pillars carved from unfathomable air -->
+  <g stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.2">
+    <rect x="120" y="250" width="44" height="175" rx="8" fill="url(#pillar9)"/>
+    <rect x="240" y="270" width="44" height="155" rx="8" fill="url(#pillar9)"/>
+    <rect x="516" y="270" width="44" height="155" rx="8" fill="url(#pillar9)"/>
+    <rect x="636" y="250" width="44" height="175" rx="8" fill="url(#pillar9)"/>
+  </g>
+  <line x1="80" y1="425" x2="720" y2="425" stroke="#fae09b" stroke-width="1.5" opacity="0.5"/>
+  <!-- Twin mirrored prisms (Oneg golden ascending vs Nega rose-indigo descending) -->
+  <!-- Right Ascending Golden Triad (Oneg) -->
+  <g filter="url(#glow9)">
+    <polygon points="540,70 640,220 440,220" fill="#fae09b" fill-opacity="0.16" stroke="#fae09b" stroke-width="2.4"/>
+    <circle cx="540" cy="70" r="12" fill="#ffffff" stroke="#fae09b" stroke-width="2"/>
+    <circle cx="640" cy="220" r="10" fill="#fae09b"/>
+    <circle cx="440" cy="220" r="10" fill="#fae09b"/>
+  </g>
+  <!-- Left Descending Rose-Indigo Triad (Nega) -->
+  <g filter="url(#glow9)">
+    <polygon points="260,235 360,85 160,85" fill="#f472b6" fill-opacity="0.14" stroke="#f472b6" stroke-width="2.2"/>
+    <circle cx="260" cy="235" r="12" fill="#f472b6" stroke="#fce7f3" stroke-width="2"/>
+    <circle cx="360" cy="85" r="10" fill="#c084fc"/>
+    <circle cx="160" cy="85" r="10" fill="#c084fc"/>
+  </g>
+  <!-- Central transformation vortex -->
+  <circle cx="400" cy="152" r="32" fill="#0d1d38" stroke="#2dd4bf" stroke-width="2" filter="url(#glow9)"/>
+  <path d="M 382 146 Q 400 128 418 146" fill="none" stroke="#fae09b" stroke-width="2.2"/>
+  <path d="M 418 158 Q 400 176 382 158" fill="none" stroke="#f472b6" stroke-width="2.2"/>
+</svg>

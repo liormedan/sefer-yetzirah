@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg42" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#173056"/>
+      <stop offset="65%" stop-color="#09162b"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </radialGradient>
+    <radialGradient id="sanctuary42" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fde68a"/>
+      <stop offset="72%" stop-color="#d97706" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="axis42" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="glow42" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg42)"/>
+
+  <!-- Outer Sacred Octahedron Wireframe (6 Spatial Extremities) -->
+  <g fill="none" stroke="#2dd4bf" stroke-opacity="0.42" stroke-width="1.6">
+    <!-- Top to 4 Equatorial Vertices -->
+    <line x1="400" y1="44" x2="640" y2="225"/>
+    <line x1="400" y1="44" x2="160" y2="225"/>
+    <line x1="400" y1="44" x2="540" y2="128"/>
+    <line x1="400" y1="44" x2="260" y2="322"/>
+    <!-- Bottom to 4 Equatorial Vertices -->
+    <line x1="400" y1="406" x2="640" y2="225"/>
+    <line x1="400" y1="406" x2="160" y2="225"/>
+    <line x1="400" y1="406" x2="540" y2="128"/>
+    <line x1="400" y1="406" x2="260" y2="322"/>
+    <!-- Equatorial Ring -->
+    <polygon points="640,225 540,128 160,225 260,322" stroke="#f5c451" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- 3 Primary Spatial Axes intersecting at the 7th point -->
+  <g stroke-width="3" stroke-linecap="round">
+    <line x1="400" y1="44" x2="400" y2="406" stroke="#5eead4"/>
+    <line x1="160" y1="225" x2="640" y2="225" stroke="url(#axis42)"/>
+    <line x1="260" y1="322" x2="540" y2="128" stroke="#7dd3fc"/>
+  </g>
+
+  <!-- 6 Direction Jewels -->
+  <g filter="url(#glow42)">
+    <circle cx="400" cy="44" r="14" fill="#0c2d48" stroke="#7dd3fc" stroke-width="2.2"/>
+    <circle cx="400" cy="406" r="14" fill="#0c2d48" stroke="#7dd3fc" stroke-width="2.2"/>
+    <circle cx="640" cy="225" r="14" fill="#0c2d48" stroke="#2dd4bf" stroke-width="2.2"/>
+    <circle cx="160" cy="225" r="14" fill="#0c2d48" stroke="#2dd4bf" stroke-width="2.2"/>
+    <circle cx="540" cy="128" r="12" fill="#0c2d48" stroke="#fae09b" stroke-width="2"/>
+    <circle cx="260" cy="322" r="12" fill="#0c2d48" stroke="#fae09b" stroke-width="2"/>
+  </g>
+
+  <!-- 7th Point: Radiant Heichal HaKodesh in the Exact Center -->
+  <circle cx="400" cy="225" r="105" fill="url(#sanctuary42)"/>
+  <g transform="translate(400 225)" filter="url(#glow42)">
+    <polygon points="0,-54 46,-27 46,27 0,54 -46,27 -46,-27" fill="#3a2709" fill-opacity="0.85" stroke="#fde68a" stroke-width="2.5"/>
+    <polygon points="0,-32 28,0 0,32 -28,0" fill="#f5c451" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.8"/>
+    <circle r="11" fill="#ffffff"/>
+  </g>
+</svg>

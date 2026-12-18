@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1d3a68" />
+      <stop offset="55%" stop-color="#0a1730" />
+      <stop offset="100%" stop-color="#040812" />
+    </radialGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#f6c76b" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.05" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="50%" stop-color="#eab854" />
+      <stop offset="100%" stop-color="#b47b24" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+
+  <!-- 32 Radiant Wisdom Rays Fanning Downward -->
+  <g stroke="#f6c76b" stroke-opacity="0.16" stroke-width="1.2">
+    <line x1="400" y1="36" x2="40" y2="420" /><line x1="400" y1="36" x2="90" y2="420" />
+    <line x1="400" y1="36" x2="140" y2="420" /><line x1="400" y1="36" x2="190" y2="420" />
+    <line x1="400" y1="36" x2="240" y2="420" /><line x1="400" y1="36" x2="290" y2="420" />
+    <line x1="400" y1="36" x2="340" y2="420" /><line x1="400" y1="36" x2="460" y2="420" />
+    <line x1="400" y1="36" x2="510" y2="420" /><line x1="400" y1="36" x2="560" y2="420" />
+    <line x1="400" y1="36" x2="610" y2="420" /><line x1="400" y1="36" x2="660" y2="420" />
+    <line x1="400" y1="36" x2="710" y2="420" /><line x1="400" y1="36" x2="760" y2="420" />
+  </g>
+
+  <!-- Central Pillar of Revelation -->
+  <polygon points="382,42 418,42 456,285 344,285" fill="url(#beam)" opacity="0.4" />
+  <line x1="400" y1="54" x2="400" y2="275" stroke="url(#gold)" stroke-width="4" filter="url(#glow)" />
+
+  <!-- Crown Star at Top -->
+  <circle cx="400" cy="64" r="24" fill="#0b172d" stroke="url(#gold)" stroke-width="2.4" filter="url(#glow)" />
+  <circle cx="400" cy="64" r="10" fill="#ffffff" filter="url(#glow)" />
+
+  <!-- Two Intertwined Covenant Rings (Tongue & Action) -->
+  <circle cx="312" cy="275" r="108" fill="#eab854" fill-opacity="0.08" stroke="url(#gold)" stroke-width="2.6" filter="url(#glow)" />
+  <circle cx="488" cy="275" r="108" fill="#2dd4bf" fill-opacity="0.08" stroke="#2dd4bf" stroke-width="2.6" filter="url(#glow)" />
+
+  <!-- Central Sacred Seal where Both Covenants Meet -->
+  <circle cx="400" cy="275" r="46" fill="#09152b" stroke="url(#gold)" stroke-width="2.6" filter="url(#glow)" />
+  <polygon points="400,242 428,292 372,292" fill="none" stroke="url(#gold)" stroke-width="1.6" />
+  <polygon points="400,308 428,258 372,258" fill="none" stroke="#2dd4bf" stroke-width="1.6" />
+  <circle cx="400" cy="275" r="8" fill="#ffffff" filter="url(#glow)" />
+</svg>

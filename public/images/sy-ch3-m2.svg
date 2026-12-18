@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="sky32" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1635"/>
+      <stop offset="32%" stop-color="#0e2242"/>
+      <stop offset="68%" stop-color="#091b34"/>
+      <stop offset="100%" stop-color="#040b18"/>
+    </linearGradient>
+    <radialGradient id="sunArc32" cx="50%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85"/>
+      <stop offset="38%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7c2d12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turqWave32" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#5eead4" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="earth32" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#051326"/>
+    </linearGradient>
+    <filter id="glow32" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#sky32)"/>
+  <ellipse cx="400" cy="40" rx="380" ry="150" fill="url(#sunArc32)"/>
+
+  <!-- Upper stratum: Celestial Fire Vault -->
+  <path d="M40,152 Q400,20 760,152" fill="none" stroke="#f5c451" stroke-width="2.5" filter="url(#glow32)"/>
+  <path d="M80,165 Q400,52 720,165" fill="none" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.65"/>
+  <!-- Solar sacred rosette -->
+  <g transform="translate(400 72)" filter="url(#glow32)">
+    <circle r="24" fill="#f59e0b" fill-opacity="0.3" stroke="#fde68a" stroke-width="2"/>
+    <polygon points="0,-32 8,-8 32,0 8,8 0,32 -8,8 -32,0 -8,-8" fill="#fef3c7"/>
+  </g>
+  <g fill="#fde68a" opacity="0.85">
+    <circle cx="190" cy="96" r="3"/><circle cx="280" cy="68" r="2.2"/>
+    <circle cx="520" cy="68" r="2.2"/><circle cx="610" cy="96" r="3"/>
+    <circle cx="130" cy="130" r="1.8"/><circle cx="670" cy="130" r="1.8"/>
+  </g>
+
+  <!-- Middle stratum: Flowing Turquoise Air Currents -->
+  <g fill="none" filter="url(#glow32)">
+    <path d="M40,218 C180,175 290,260 400,218 C510,175 620,260 760,218" stroke="url(#turqWave32)" stroke-width="4"/>
+    <path d="M60,248 C200,208 300,282 400,248 C500,208 600,282 740,248" stroke="url(#turqWave32)" stroke-width="2.6" opacity="0.8"/>
+    <path d="M80,188 C210,152 310,224 400,188 C490,152 590,224 720,188" stroke="url(#turqWave32)" stroke-width="2.2" opacity="0.7"/>
+  </g>
+
+  <!-- Vertical mediating axis -->
+  <line x1="400" y1="115" x2="400" y2="330" stroke="#99f6e4" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.7"/>
+  <circle cx="400" cy="218" r="34" fill="#0a2e3c" stroke="#2dd4bf" stroke-width="2.2" filter="url(#glow32)"/>
+  <circle cx="400" cy="218" r="16" fill="none" stroke="#fae09b" stroke-width="1.5"/>
+
+  <!-- Lower stratum: Earth from Water -->
+  <path d="M0,332 Q200,302 400,332 T800,332 L800,450 L0,450 Z" fill="url(#earth32)"/>
+  <path d="M0,332 Q200,302 400,332 T800,332" fill="none" stroke="#38bdf8" stroke-width="2.5" filter="url(#glow32)"/>
+  <path d="M40,368 Q220,348 400,368 T760,368" fill="none" stroke="#7dd3fc" stroke-width="1.5" opacity="0.55"/>
+  <path d="M80,404 Q240,388 400,404 T720,404" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.4"/>
+</svg>

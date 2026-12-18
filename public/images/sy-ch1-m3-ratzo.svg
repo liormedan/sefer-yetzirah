@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#172f54"/>
+      <stop offset="60%" stop-color="#0a1428"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </radialGradient>
+    <linearGradient id="flame3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fae09b"/>
+      <stop offset="70%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <filter id="glow3" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <!-- 10 infinite depth rays -->
+  <g stroke="#2dd4bf" stroke-width="1" opacity="0.28">
+    <line x1="400" y1="225" x2="400" y2="10"/><line x1="400" y1="225" x2="530" y2="40"/>
+    <line x1="400" y1="225" x2="630" y2="145"/><line x1="400" y1="225" x2="630" y2="305"/>
+    <line x1="400" y1="225" x2="530" y2="410"/><line x1="400" y1="225" x2="400" y2="440"/>
+    <line x1="400" y1="225" x2="270" y2="410"/><line x1="400" y1="225" x2="170" y2="305"/>
+    <line x1="400" y1="225" x2="170" y2="145"/><line x1="400" y1="225" x2="270" y2="40"/>
+  </g>
+  <!-- Ratzo VaShov pulsing ripples -->
+  <circle cx="400" cy="225" r="196" fill="none" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="4 8" opacity="0.45"/>
+  <circle cx="400" cy="225" r="160" fill="none" stroke="#fae09b" stroke-width="1.2" opacity="0.4"/>
+  <!-- Naotz Sofan BeTechilatan luminous closed ring -->
+  <circle cx="400" cy="225" r="126" fill="none" stroke="url(#flame3)" stroke-width="6" filter="url(#glow3)"/>
+  <!-- Inner figure-eight / Ratzo VaShov wave -->
+  <path d="M 310 225 C 310 155, 390 155, 400 225 C 410 295, 490 295, 490 225 C 490 155, 410 155, 400 225 C 390 295, 310 295, 310 225 Z" fill="none" stroke="#99f6e4" stroke-width="2.2" filter="url(#glow3)" opacity="0.85"/>
+  <!-- Flame bound to ember apex -->
+  <path d="M 400 72 C 420 100, 418 122, 400 132 C 382 122, 380 100, 400 72 Z" fill="#fae09b" filter="url(#glow3)"/>
+  <circle cx="400" cy="100" r="8" fill="#ffffff" filter="url(#glow3)"/>
+  <!-- Center ember -->
+  <circle cx="400" cy="225" r="24" fill="#102544" stroke="#fae09b" stroke-width="2.5" filter="url(#glow3)"/>
+  <circle cx="400" cy="225" r="9" fill="#ffffff"/>
+</svg>
