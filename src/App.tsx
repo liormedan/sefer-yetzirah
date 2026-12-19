@@ -72,6 +72,8 @@ export function App() {
   const [loadedChapters, setLoadedChapters] = useState<Record<string, ChapterData>>({});
   const [selectedMishnaIdx, setSelectedMishnaIdx] = useState(0);
   const [isLoadingChapter, setIsLoadingChapter] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   // All 6 chapters in the right menu start COLLAPSED by default; clicking any chapter opens its units
   const [openChaptersAccordion, setOpenChaptersAccordion] = useState<string[]>([]);
@@ -135,21 +137,28 @@ export function App() {
       return;
     }
     setIsLoadingChapter(true);
-    loadChapter(view.chapterId).then((loaded) => {
-      if (cancelled) return;
-      if (loaded) {
-        setLoadedChapters((prev) => ({ ...prev, [view.chapterId]: loaded }));
-        if (view.kind === 'chapter') {
-          const idx = view.mishnaId
-            ? loaded.mishnayot.findIndex((m) => m.id === view.mishnaId)
-            : 0;
-          setSelectedMishnaIdx(idx === -1 ? 0 : idx);
-        } else {
-          setSelectedMishnaIdx(0);
+    setLoadError(null);
+    loadChapter(view.chapterId)
+      .then((loaded) => {
+        if (cancelled) return;
+        if (loaded) {
+          setLoadedChapters((prev) => ({ ...prev, [view.chapterId]: loaded }));
+          if (view.kind === 'chapter') {
+            const idx = view.mishnaId
+              ? loaded.mishnayot.findIndex((m) => m.id === view.mishnaId)
+              : 0;
+            setSelectedMishnaIdx(idx === -1 ? 0 : idx);
+          } else {
+            setSelectedMishnaIdx(0);
+          }
         }
-      }
-      setIsLoadingChapter(false);
-    });
+        setIsLoadingChapter(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setLoadError('לא ניתן לטעון את הפרק כרגע. בדוק את החיבור לרשת ונסה שוב.');
+        setIsLoadingChapter(false);
+      });
     return () => {
       cancelled = true;
     };
@@ -158,6 +167,7 @@ export function App() {
     view.kind === 'chapter' || view.kind === 'review' ? view.chapterId : '',
     view.kind === 'chapter' ? view.mishnaId : '',
     loadedChapters,
+    loadAttempt,
   ]);
 
   const currentMishna =
@@ -165,12 +175,20 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_THEME_KEY, theme);
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, theme);
+    } catch {
+      // ignore storage errors
+    }
   }, [theme]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-font-scale', fontScale);
-    localStorage.setItem(STORAGE_FONT_SCALE_KEY, fontScale);
+    try {
+      localStorage.setItem(STORAGE_FONT_SCALE_KEY, fontScale);
+    } catch {
+      // ignore storage errors
+    }
   }, [fontScale]);
 
   // Sync URL hash & dynamic document.title
@@ -536,6 +554,20 @@ export function App() {
             </Suspense>
           ) : view.kind === 'review' ? (
             <ChapterReviewLab chapterId={activeChapterMeta.id} />
+          ) : loadError ? (
+            <Card className="p-10 flex flex-col items-center justify-center gap-3 text-center">
+              <p className="m-0 text-sm font-semibold text-[var(--foreground)]">
+                {loadError}
+              </p>
+              <Button
+                type="button"
+                variant="gold"
+                size="default"
+                onClick={() => setLoadAttempt((n) => n + 1)}
+              >
+                נסה שוב
+              </Button>
+            </Card>
           ) : isLoadingChapter || !chapterData || !currentMishna ? (
             <Card className="p-12 flex flex-col items-center justify-center gap-3 text-center">
               <Loader2 size={32} className="animate-spin text-[var(--accent-gold)]" />
