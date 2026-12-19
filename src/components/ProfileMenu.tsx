@@ -122,7 +122,7 @@ export function ProfileMenu({
                 <Search size={15} className="text-[var(--muted-foreground)]" />
                 <span>חיפוש</span>
               </span>
-              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">
+              <kbd className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">
                 Ctrl+K
               </kbd>
             </button>
