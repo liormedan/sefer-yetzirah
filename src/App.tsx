@@ -191,6 +191,17 @@ export function App() {
     }
   }, [fontScale]);
 
+  // Lock background scroll when mobile drawer or modals are open
+  useEffect(() => {
+    const locked = isSidebarOpen || searchOpen || glossaryOpen;
+    if (!locked) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isSidebarOpen, searchOpen, glossaryOpen]);
+
   // Sync URL hash & dynamic document.title
   useEffect(() => {
     if (view.kind === 'lab') {

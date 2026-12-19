@@ -147,7 +147,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.5rem;
+  min-height: var(--navbar-height, 66px);
+  padding: 0.65rem 1.5rem;
   background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -1862,7 +1863,7 @@ button {
 
   .sidebar {
     position: fixed;
-    top: 66px;
+    top: var(--navbar-height, 66px);
     right: 0;
     bottom: 0;
     width: min(320px, 86vw);
@@ -1896,8 +1897,12 @@ button {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --navbar-height: 58px;
+  }
+
   .top-navbar {
-    padding: 0.65rem 0.75rem;
+    padding: 0.5rem 0.75rem;
     gap: 0.4rem;
   }
 
@@ -2049,6 +2054,15 @@ button {
 }
 
 /* ==================== ACCESSIBILITY: FOCUS & REDUCED MOTION ==================== */
+:root {
+  --navbar-height: 66px;
+}
+
+.app-shell,
+.main-canvas {
+  overflow-x: clip;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
