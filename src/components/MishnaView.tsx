@@ -299,7 +299,7 @@ export const MishnaView: React.FC<MishnaViewProps> = ({
           onClick={() => setStudyTab('simple')}
         >
           <Lightbulb size={16} />
-          <span>הסבר פשוט לאדם מהשדה</span>
+          <span>הסבר פשוט להבנה</span>
         </button>
 
         <button
@@ -358,11 +358,11 @@ export const MishnaView: React.FC<MishnaViewProps> = ({
 
       {/* 2. SIMPLE EXPLANATION */}
       {showSimple && (
-        <section className="card explanation-card" aria-label="הסבר פשוט לאדם מהשדה">
+        <section className="card explanation-card" aria-label="הסבר פשוט להבנה">
           <div className="card-header-row">
             <div className="card-title-group">
               <Lightbulb size={18} className="accent-icon" />
-              <h2>הסבר מפורט ופשוט לאדם מהשדה</h2>
+              <h2>הסבר מפורט ופשוט להבנה</h2>
             </div>
             <div className="flex items-center gap-2">
               {typeof window !== 'undefined' && 'speechSynthesis' in window && (
