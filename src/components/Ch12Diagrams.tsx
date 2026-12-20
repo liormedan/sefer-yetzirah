@@ -79,14 +79,14 @@ export const Ch12Diagrams: React.FC<Ch12DiagramsProps> = ({
                   strokeOpacity="0.16"
                   strokeWidth="0.9"
                 />
-                <circle cx={pt.x} cy={pt.y} r="9" fill="#0d223c" stroke="#2dd4bf" strokeWidth="1.2" />
+                <circle cx={pt.x} cy={pt.y} r="10.5" fill="#0d223c" stroke="#2dd4bf" strokeWidth="1.2" />
                 {showLabels && (
                   <text
                     x={pt.x}
                     y={pt.y + 4}
                     textAnchor="middle"
-                    fill="#99f6e4"
-                    fontSize="10"
+                    fill="#ccfbf1"
+                    fontSize="12"
                     fontWeight="700"
                   >
                     {HEBREW_22[i]}
@@ -136,7 +136,7 @@ export const Ch12Diagrams: React.FC<Ch12DiagramsProps> = ({
           {/* Sefer, Sfar, Sipur triad (Step 2) */}
           <g
             style={{
-              opacity: activeStep >= 2 ? 1 : 0.12,
+              opacity: activeStep >= 2 ? 1 : 0.62,
               transition: 'opacity 0.55s ease',
             }}
           >
@@ -482,7 +482,7 @@ export const Ch12Diagrams: React.FC<Ch12DiagramsProps> = ({
           {/* Step 2: Ratzo VaShov pulsing rings & arrows */}
           <g
             style={{
-              opacity: activeStep >= 2 ? 1 : 0.12,
+              opacity: activeStep >= 2 ? 1 : 0.62,
               transition: 'opacity 0.55s ease',
             }}
           >
