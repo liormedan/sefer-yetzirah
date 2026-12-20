@@ -224,12 +224,17 @@ export function App() {
       return;
     }
     if (isLoadingChapter || !currentMishna) return;
-    const targetHash = `#/${view.chapterId}/${currentMishna.id}`;
-    if (window.location.hash !== targetHash) {
+    const isInitialDefault = view.chapterId === 'ch-1' && selectedMishnaIdx === 0;
+    const targetHash = isInitialDefault ? '' : `#/${view.chapterId}/${currentMishna.id}`;
+    if (isInitialDefault) {
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } else if (window.location.hash !== targetHash) {
       window.history.replaceState(null, '', targetHash);
     }
     document.title = `${activeChapterMeta.hebrewNumber} ${currentMishna.mishnaLabel} — ${currentMishna.shortTitle} | ספר יצירה`;
-  }, [view, activeChapterMeta, currentMishna, isLoadingChapter]);
+  }, [view, activeChapterMeta, currentMishna, selectedMishnaIdx, isLoadingChapter]);
 
   useEffect(() => {
     const onHashChange = () => setView(parseHashRoute());
